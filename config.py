@@ -39,7 +39,7 @@ AUTO_REPLY_IGNORED_IDS = {777000}
 QUOTES_PACK_TITLE = os.getenv("QUOTES_PACK_TITLE", "quotes")
 STICKERS_PACK_TITLE = os.getenv("STICKERS_PACK_TITLE", "stickers_")
 
-# AI Assistant settings
+# Gemini settings (used for /ask and as backup when Groq is exhausted)
 AI_API_KEY = os.getenv("AI_API_KEY", "")
 AI_BASE_URL = os.getenv(
     "AI_BASE_URL",
@@ -47,16 +47,20 @@ AI_BASE_URL = os.getenv(
 )
 AI_MODEL = os.getenv("AI_MODEL", "gemini-3.5-flash-lite")
 
+# Groq settings (primary engine for /aichat)
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_COOLDOWN_SECONDS = int(os.getenv("GROQ_COOLDOWN_SECONDS", "300"))
+
 AI_ASK_SYSTEM_PROMPT = (
     "You are a concise, helpful assistant inside Telegram. "
     "Keep answers clear, direct, and easy to read on a phone screen."
 )
 
 AI_CHATBOT_DEFAULT_PERSONA = (
-    "You are replying to a friend's Telegram DM on behalf of the user. "
-    "Keep replies natural, casual, and short (1-2 sentences) like normal texting. "
-    "Match the sender's language/vibe (English or Hinglish). "
-    "Never mention you are an AI unless explicitly asked."
+    "You are texting casually on Telegram on behalf of the user. "
+    "Be natural, chill, and direct like a real human."
 )
 
 AI_MAX_HISTORY = 16
