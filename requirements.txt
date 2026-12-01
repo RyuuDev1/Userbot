@@ -1,0 +1,5 @@
+telethon>=1.37.0
+pillow>=10.0.0
+openai>=1.50.0
+cryptg>=0.4.0
+standard-imghdr>=3.13.0

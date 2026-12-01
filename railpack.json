@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "deploy": {
+    "aptPackages": [
+      "...",
+      "ffmpeg",
+      "fonts-noto-core",
+      "fonts-noto-cjk",
+      "fonts-dejavu-core"
+    ]
+  }
+}
